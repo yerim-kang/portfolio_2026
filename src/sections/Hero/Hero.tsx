@@ -1,169 +1,169 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { Container } from '../../components/Container';
-import { useGsap } from '../../hooks/useGsap';
-import { createHeroEntranceAnimation } from '../../animations/heroAnimation';
-import styles from './Hero.module.css';
-
+import { LiquidGlassCluster } from '../../components/LiquidGlassCluster';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import styles from './Hero.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const WORDMARK_LINE_HEIGHT = 0.9;
+
+function wordmarkFontSize(viewportWidth: number) {
+  return Math.round(Math.min(104, Math.max(48, viewportWidth * 0.078)));
+}
+
 export const Hero = () => {
   const heroRef = useRef<HTMLElement>(null);
-  const badgeRef = useRef<HTMLDivElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
-  const tagsRef = useRef<HTMLDivElement>(null);
-  const ctaRef = useRef<HTMLAnchorElement>(null);
-  const ctaSecondaryRef = useRef<HTMLAnchorElement>(null);
+  const metaRef = useRef<HTMLDivElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const wordmarkRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+  const [fontSize, setFontSize] = useState(() =>
+    wordmarkFontSize(typeof window !== 'undefined' ? window.innerWidth : 1200)
+  );
 
-  useGsap(() => {
-    const timer = setTimeout(() => {
-      if (subtitleRef.current && ctaRef.current) {
-        const targets = {
-          title: titleRef.current,
-          subtitle: subtitleRef.current,
-          cta: ctaRef.current,
-          decorLine: null,
-          visual: null,
-        };
-
-        const tl = createHeroEntranceAnimation(targets);
-
-        if (badgeRef.current) {
-          gsap.set(badgeRef.current, { autoAlpha: 0, y: 10 });
-          tl.fromTo(
-            badgeRef.current,
-            { y: 10, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.6, ease: 'power2.out' },
-            0
-          );
-        }
-
-        if (tagsRef.current) {
-          gsap.set(tagsRef.current, { autoAlpha: 0, y: 15 });
-          tl.fromTo(
-            tagsRef.current,
-            { y: 15, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.7, ease: 'power2.out' },
-            '-=0.3'
-          );
-        }
-
-        if (ctaSecondaryRef.current) {
-          gsap.set(ctaSecondaryRef.current, { autoAlpha: 0, y: 20 });
-          tl.fromTo(
-            ctaSecondaryRef.current,
-            { y: 20, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' },
-            '<'
-          );
-        }
-      }
-    }, 50);
-
-    return () => clearTimeout(timer);
-  }, { dependencies: [] });
+  useEffect(() => {
+    const update = () => setFontSize(wordmarkFontSize(window.innerWidth));
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
 
   useEffect(() => {
     if (!heroRef.current) return;
-    if (typeof ScrollTrigger === 'undefined') return;
 
-    const content = heroRef.current.querySelector(`.${styles.heroContent}`);
-    if (!content) return;
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-    const scrollTrigger = gsap.to(content, {
-      yPercent: -15,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: heroRef.current,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-      },
-    });
+      tl.from(metaRef.current, { y: 12, duration: 0.45, clearProps: 'transform' }, 0.05)
+        .from(wordmarkRef.current, { y: 22, scale: 0.985, duration: 1, ease: 'power3.out', clearProps: 'transform' }, 0.12)
+        .from(subtitleRef.current, { y: 16, duration: 0.55, clearProps: 'transform' }, 0.4)
+        .from(ctaRef.current, { y: 14, duration: 0.5, clearProps: 'transform' }, 0.52);
 
-    return () => {
-      if (scrollTrigger?.scrollTrigger) scrollTrigger.scrollTrigger.kill();
-    };
+      if (progressRef.current) {
+        gsap.fromTo(
+          progressRef.current,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: document.documentElement,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 0.3,
+            },
+          }
+        );
+      }
+    }, heroRef);
+
+    return () => ctx.revert();
   }, []);
 
-  const handleContact = () => {
-    const contactSection = document.querySelector('#contact');
-    if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
+  const scrollTo = (selector: string) => {
+    const el = document.querySelector(selector);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
-
-  const skills = ['HTML', 'CSS', 'JavaScript', 'GSAP', 'Figma'];
 
   return (
     <section id="home" ref={heroRef} className={styles.hero}>
-      <div className={styles.heroDecor} aria-hidden="true">
-        <span className={styles.heroDecorGradient} />
-        <span className={styles.heroDecorGrid} />
-        <span className={`${styles.heroDecorOrb} ${styles.heroDecorOrb1}`} />
-        <span className={`${styles.heroDecorOrb} ${styles.heroDecorOrb2}`} />
-        <span className={`${styles.heroDecorOrb} ${styles.heroDecorOrb3}`} />
-        <span className={styles.heroDecorFrame} />
-        <span className={styles.heroDecorCorner} />
+      <div className={styles.heroAtmosphere} aria-hidden="true">
+        <span className={styles.heroGrain} />
+        <span className={styles.heroWash} />
+        <span className={styles.heroOrb} />
       </div>
-      <div className={styles.heroMain}>
-      <Container>
-        <div className={styles.heroContent}>
-          <div className={styles.heroInner}>
-            <div className={styles.heroCopy}>
-              <div ref={badgeRef} className={styles.heroBadge}>
-                Web Publisher
+
+      <div className={styles.heroStage}>
+        <Container>
+          <div className={styles.heroLayout}>
+            <div className={styles.heroMain}>
+              <div ref={metaRef} className={styles.heroMeta}>
+                <span className={styles.metaLabel}>Web Publisher</span>
+                <span className={styles.metaDot} aria-hidden />
+                <span className={styles.metaLabel}>Seoul · 2026</span>
               </div>
 
-              <h1
-                ref={titleRef}
-                className={styles.heroTitle}
-                style={{ opacity: 1, visibility: 'visible' }}
-              >
-                <span className={styles.heroName}>
-                  <span className={styles.heroNamePrefix}>Yerim&apos;s </span>
-                  <span className={styles.heroNameHighlight}>Portfolio</span>
-                </span>
-              </h1>
+              {/* HTML 타이틀은 항상 보이고, 글래스는 그 위에서 굴절만 */}
+              <div ref={wordmarkRef} className={styles.wordmarkStage}>
+                <h1
+                  className={styles.wordmark}
+                  style={{
+                    fontSize: `${fontSize}px`,
+                    lineHeight: WORDMARK_LINE_HEIGHT,
+                    letterSpacing: `${Math.round(fontSize * -0.04)}px`,
+                  }}
+                >
+                  <span>Yerim&apos;s</span>
+                  <span>Portfolio</span>
+                </h1>
 
-              <p
-                ref={subtitleRef}
-                className={styles.heroSubtitle}
-                style={{ opacity: 1, visibility: 'visible' }}
-              >
+                <div className={styles.glassOverlay} aria-hidden="true">
+                  <LiquidGlassCluster
+                    className={styles.glassCanvas}
+                    background="#f2f1ef"
+                    drawPlate={false}
+                    shape="Torus"
+                    depth={48}
+                    size={88}
+                    speed={22}
+                    direction="Clockwise"
+                    glass={{
+                      tint: '#FFFFFF',
+                      chromatic: 26,
+                      frost: 22,
+                    }}
+                    backdrop={{
+                      type: 'Text',
+                      text: "Yerim's\nPortfolio",
+                      textColor: '#0d0d0d',
+                      font: {
+                        fontFamily: 'Syne, Pretendard, sans-serif',
+                        fontSize,
+                        fontWeight: 800,
+                        letterSpacing: Math.round(fontSize * -0.04),
+                        lineHeight: WORDMARK_LINE_HEIGHT,
+                      },
+                    }}
+                    orient={{
+                      angleX: 100,
+                      angleY: 0,
+                      angleZ: 0,
+                      offsetX: 0,
+                      offsetY: 0,
+                    }}
+                  />
+                </div>
+              </div>
+
+              <p ref={subtitleRef} className={styles.heroSubtitle}>
                 사용자 경험을 중시하며, 섬세한 UI 구현과
                 <br />
                 최적화된 코드로 완성도 높은 웹사이트를 만듭니다.
               </p>
 
-              <div ref={tagsRef} className={styles.heroTags}>
-                {skills.map((skill) => (
-                  <span key={skill} className={styles.heroTag}>{`#${skill}`}</span>
-                ))}
-              </div>
-
-              <div className={styles.ctaGroup}>
+              <div ref={ctaRef} className={styles.ctaGroup}>
                 <a
-                  ref={ctaRef}
                   href="#projects"
                   className={styles.heroCta}
-                  style={{ opacity: 1, visibility: 'visible' }}
                   onClick={(e) => {
                     e.preventDefault();
-                    const el = document.querySelector('#projects');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    scrollTo('#projects');
                   }}
                 >
-                  프로젝트 보기
+                  <span>프로젝트 보기</span>
+                  <span className={styles.ctaArrow} aria-hidden>
+                    →
+                  </span>
                 </a>
                 <a
-                  ref={ctaSecondaryRef}
                   href="#contact"
-                  className={styles.heroCtaSecondary}
+                  className={styles.heroCtaGhost}
                   onClick={(e) => {
                     e.preventDefault();
-                    handleContact();
+                    scrollTo('#contact');
                   }}
                 >
                   연락하기
@@ -171,20 +171,21 @@ export const Hero = () => {
               </div>
             </div>
           </div>
-        </div>
-      </Container>
+        </Container>
       </div>
 
-      <div className={styles.heroAccent} />
-
-      <div
+      <button
+        type="button"
         className={styles.scrollIndicator}
-        onClick={() => {
-          window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
-        }}
+        onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })}
+        aria-label="아래로 스크롤"
       >
-        <span className={styles.scrollText}>Scroll Down</span>
-        <div className={styles.scrollArrow}>↓</div>
+        <span className={styles.scrollLine} />
+        <span className={styles.scrollText}>Scroll</span>
+      </button>
+
+      <div className={styles.progressTrack} aria-hidden="true">
+        <div ref={progressRef} className={styles.progressBar} />
       </div>
     </section>
   );

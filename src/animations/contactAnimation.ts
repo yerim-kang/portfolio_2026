@@ -1,6 +1,5 @@
 /**
  * Contact Animation
- * Contact 섹션 진입 애니메이션 (ScrollTrigger)
  */
 
 import gsap from 'gsap';
@@ -14,105 +13,31 @@ export interface ContactAnimationTargets {
   email: HTMLElement | null;
   text: HTMLElement | null;
   info: HTMLElement | null;
-  github: HTMLElement | null; // 소셜 링크 컨테이너
+  github: HTMLElement | null;
 }
 
-/**
- * Contact 섹션 진입 애니메이션
- */
 export const createContactAnimation = (targets: ContactAnimationTargets) => {
   const { container, title, email, text, info, github } = targets;
 
   if (!container) return;
 
-  // Timeline 생성
   const tl = gsap.timeline({
     scrollTrigger: {
       trigger: container,
-      start: 'top 92%',
-      end: 'bottom 20%',
-      toggleActions: 'play none none reverse',
+      start: 'top 88%',
+      toggleActions: 'play none none none',
+      once: true,
     },
     defaults: {
       ease: 'power3.out',
     },
   });
 
-  // 초기 상태 설정
-  if (title) {
-    gsap.set(title, { autoAlpha: 0, y: 30 });
-  }
-  if (email) {
-    gsap.set(email, { autoAlpha: 0, scale: 0.9, y: 20 });
-  }
-  if (text) {
-    gsap.set(text, { autoAlpha: 0, y: 20 });
-  }
-  if (info) {
-    gsap.set(info, { autoAlpha: 0, y: 20 });
-  }
-  if (github) {
-    gsap.set(github, { autoAlpha: 0, y: 20 });
-  }
-
-  // 애니메이션 시퀀스
-  if (title) {
-    tl.to(title, {
-      autoAlpha: 1,
-      y: 0,
-      duration: 0.8,
-    });
-  }
-
-  if (email) {
-    tl.to(
-      email,
-      {
-        autoAlpha: 1,
-        scale: 1,
-        y: 0,
-        duration: 0.8,
-      },
-      '-=0.4'
-    );
-  }
-
-  if (text) {
-    tl.to(
-      text,
-      {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.6,
-      },
-      '-=0.3'
-    );
-  }
-
-  if (info) {
-    tl.to(
-      info,
-      {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.6,
-      },
-      '-=0.3'
-    );
-  }
-
-  if (github) {
-    tl.to(
-      github,
-      {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.6,
-      },
-      '-=0.3'
-    );
-  }
+  if (title) tl.from(title, { autoAlpha: 0, y: 28, duration: 0.75 }, 0);
+  if (email) tl.from(email, { autoAlpha: 0, y: 22, scale: 0.96, duration: 0.8 }, 0.12);
+  if (text) tl.from(text, { autoAlpha: 0, y: 16, duration: 0.55 }, 0.28);
+  if (info) tl.from(info, { autoAlpha: 0, y: 16, duration: 0.5 }, 0.35);
+  if (github) tl.from(github, { autoAlpha: 0, y: 14, duration: 0.5 }, 0.4);
 
   return tl;
 };
-

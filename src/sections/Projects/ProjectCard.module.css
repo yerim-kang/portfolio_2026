@@ -1,15 +1,10 @@
-/**
- * ProjectCard Component Styles
- * 프로젝트 카드 스타일
- */
-
 .projectCard {
   position: relative;
-  background: #fff;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid #eee;
-  transition: all 0.3s ease;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+  border: none;
+  transition: transform 0.45s var(--ease-out-soft);
   cursor: pointer;
   height: 100%;
   display: flex;
@@ -19,31 +14,38 @@
 }
 
 .projectCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
-  border-color: #ddd;
+  transform: translateY(-6px);
 }
 
-/* 이미지 영역 */
 .cardImage {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #f0f0f0;
+  background: var(--color-surface);
+  border-radius: 4px;
 }
 
 .cardImage img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  object-position: center;
+  transition: transform 0.85s var(--ease-out-expo);
   position: relative;
   z-index: 1;
 }
 
+.cardImage img.imagePosTop {
+  object-position: top center;
+}
+
+.cardImage img.imagePosBottom {
+  object-position: bottom center;
+}
+
 .projectCard:hover .cardImage img {
-  transform: scale(1.05);
+  transform: scale(1.08);
 }
 
 .imagePlaceholder {
@@ -52,7 +54,7 @@
   height: 100%;
   align-items: center;
   justify-content: center;
-  background: #f5f5f5;
+  background: var(--color-surface);
   color: #999;
   font-size: 3rem;
   font-weight: 700;
@@ -62,21 +64,21 @@
   z-index: 0;
 }
 
-/* 호버 오버레이 */
 .cardOverlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(5px);
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 13, 13, 0.05) 0%,
+    rgba(13, 13, 13, 0.62) 100%
+  );
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 1.25rem;
   opacity: 0;
   visibility: visible;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.4s var(--ease-out-soft);
   z-index: 10;
   pointer-events: none;
 }
@@ -90,6 +92,7 @@
 .projectCard:hover .cardButtons {
   opacity: 1 !important;
   visibility: visible !important;
+  transform: translateY(0);
 }
 
 .cardButtons {
@@ -98,19 +101,20 @@
   flex-direction: column;
   z-index: 11;
   position: relative;
-  align-items: center;
-  padding: 0 0.5rem;
+  align-items: flex-start;
   visibility: visible;
   opacity: 1;
+  transform: translateY(10px);
+  transition: transform 0.4s var(--ease-out-soft);
 }
 
 .figmaButton,
 .siteButton,
 .detailButton {
-  padding: 0.625rem 1.5rem;
-  border-radius: 50px;
-  font-size: 0.875rem;
-  font-weight: 600;
+  padding: 0.65rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 650;
   text-decoration: none;
   transition: all 0.3s ease;
   text-align: center;
@@ -128,7 +132,6 @@
   background-color: #f0f0f0;
   color: #1a1a1a;
   transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .siteButton {
@@ -140,36 +143,36 @@
   background-color: #333;
   color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
 .detailButton {
-  background-color: transparent;
-  color: var(--color-white);
-  border: 2px solid var(--color-white);
+  background-color: var(--color-white);
+  color: var(--color-ink);
+  border: 1px solid transparent;
 }
 
 .detailButton:hover {
-  background-color: var(--color-white);
-  color: var(--color-black);
+  background-color: var(--color-primary);
+  color: var(--color-white);
   transform: translateY(-2px);
 }
 
-/* 카드 정보 */
 .cardInfo {
-  padding: 1.5rem;
+  padding: 1.15rem 0.1rem 0.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.55rem;
   flex: 1;
 }
 
 .cardTitle {
-  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
   font-weight: 700;
-  color: var(--color-black);
+  color: var(--color-ink);
   margin: 0;
-  line-height: 1.3;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .cardTitleRow {
@@ -184,40 +187,38 @@
   align-items: center;
   justify-content: center;
   padding: 0.16rem 0.5rem;
-  border-radius: 50px;
+  border-radius: 999px;
   font-size: 0.68rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
   color: #fff;
-  background:var(--color-secondary);
+  background: var(--color-primary);
 }
 
 .cardDescription {
-  font-size: 0.9375rem;
+  font-size: 0.9rem;
   line-height: 1.6;
-  color: rgba(0, 0, 0, 0.72);
+  color: var(--color-muted);
   margin: 0;
   flex: 1;
 }
 
-/* KV .heroNameHighlight 와 동일 — 형광펜 하이라이트 */
 .descriptionHighlightBadge {
   display: inline-block;
-  margin-top: 0.5rem;
+  margin-top: 0.45rem;
   max-width: 100%;
   padding: 0 0.06em 0.04em;
   font-size: inherit;
-  font-weight: 800;
+  font-weight: 750;
   letter-spacing: -0.02em;
   line-height: inherit;
-  color: #1a1a1a;
-  -webkit-text-fill-color: #1a1a1a;
+  color: var(--color-ink);
   background: linear-gradient(
     to bottom,
     transparent 48%,
-    rgba(198, 245, 154, 0.95) 48%,
-    rgba(180, 235, 130, 0.88) 92%,
+    rgba(253, 112, 36, 0.28) 48%,
+    rgba(253, 112, 36, 0.28) 92%,
     transparent 92%
   );
   box-decoration-break: clone;
@@ -226,60 +227,13 @@
   vertical-align: baseline;
 }
 
-/* 기술 스택 뱃지 */
 .techStackBlock {
-  margin-top: 0.35rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  margin-top: 0.2rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--color-line);
 }
 
 .techStack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.techBadge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.45rem 0.85rem;
-  font-size: 0.8125rem;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  color: #0a0a0a;
-  /* background: linear-gradient(180deg, var(--color-secondary-soft) 0%, #d8f0ec 100%); */
-  border: 0.5px solid var(--color-secondary);
-  border-radius: 999px;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.75) inset,
-    0 2px 10px rgba(47, 158, 143, 0.22);
-}
-
-/* AI 도구 뱃지 — 기술 스택 아래 별도 구역 */
-.aiTagBlock {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.65rem;
-  margin-top: 0.25rem;
-  padding-top: 0.65rem;
-  border-top: 1px dashed rgba(0, 0, 0, 0.1);
-}
-
-.aiTagLabel {
-  flex-shrink: 0;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(0, 0, 0, 0.45);
-}
-
-.aiTagList {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
@@ -288,74 +242,78 @@
   padding: 0;
 }
 
+.techBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--color-ink);
+  border: 1px solid rgba(17, 17, 17, 0.16);
+  border-radius: 999px;
+  background: transparent;
+}
+
+.aiTagBlock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.55rem;
+  margin-top: 0.15rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed rgba(17, 17, 17, 0.12);
+}
+
+.aiTagLabel {
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.4);
+}
+
+.aiTagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 .aiTagBadge {
   display: inline-flex;
   align-items: center;
-  padding: 0.38rem 0.72rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
   line-height: 1.2;
-  color: #1a1a2e;
-  background: linear-gradient(180deg, var(--color-primary-soft) 0%, #eef8e0 100%);
-  border: 1px solid rgba(var(--color-primary-rgb), 0.45);
+  color: var(--color-primary-dark);
+  background: var(--color-primary-soft);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.28);
   border-radius: 999px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset;
 }
 
-/* 모바일 반응형 */
 @media (max-width: 768px) {
   .cardInfo {
-    padding: 1.25rem;
-    gap: 0.625rem;
+    padding-top: 1rem;
+    gap: 0.5rem;
   }
 
   .cardTitle {
-    font-size: 1.125rem;
-  }
-
-  .titleBadge {
-    font-size: 0.62rem;
-    padding: 0.14rem 0.42rem;
+    font-size: 1.1rem;
   }
 
   .cardDescription {
     font-size: 0.875rem;
   }
 
-  .techStackBlock {
-    padding-top: 0.65rem;
-  }
-
-  .techBadge {
-    font-size: 0.78rem;
-    padding: 0.4rem 0.75rem;
-  }
-
-  .aiTagBlock {
-    padding-top: 0.55rem;
-    gap: 0.45rem 0.5rem;
-  }
-
-  .aiTagLabel {
-    font-size: 0.65rem;
-  }
-
-  .aiTagBadge {
-    font-size: 0.72rem;
-    padding: 0.34rem 0.65rem;
-  }
-
-  .cardButtons {
-    gap: 0.5rem;
-    padding: 0 0.5rem;
-  }
-
-  .figmaButton,
-  .siteButton,
   .detailButton {
-    padding: 0.5rem 1.25rem;
-    font-size: 0.8125rem;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.78rem;
   }
 }
-

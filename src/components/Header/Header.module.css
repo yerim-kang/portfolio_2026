@@ -1,9 +1,7 @@
 /**
- * Header Component Styles
- * 참고 사이트 스타일의 헤더
+ * Header — Towards/Zajno style: lowercase, thin, floating
  */
 
-/* 프로젝트 상세 탭과 함께 고정 — 호버 영역 연결 */
 .headerDock {
   position: fixed;
   top: 0;
@@ -17,33 +15,34 @@
   width: 100%;
   background: transparent;
   backdrop-filter: blur(0);
-  transition: all 0.3s ease;
+  transition:
+    background-color 0.35s var(--ease-out-soft),
+    border-color 0.35s var(--ease-out-soft),
+    box-shadow 0.35s var(--ease-out-soft);
   border-bottom: 1px solid transparent;
 }
 
 .header.scrolled {
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(10px);
-  border-bottom-color: rgba(0, 0, 0, 0.05);
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+  background: rgba(242, 241, 239, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--color-line);
 }
 
 .headerContainer {
-  max-width: 1200px;
+  max-width: var(--max-width);
   margin: 0 auto;
-  padding: 1rem clamp(1.5rem, 5vw, 3rem);
+  padding: 1.05rem var(--container-padding);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
 }
 
-/* Logo */
 .logo {
   font-family: var(--font-wide);
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   font-weight: 400;
-  color: var(--color-black);
+  color: var(--color-ink);
   text-decoration: none;
   transition: color 0.3s ease;
   white-space: nowrap;
@@ -58,21 +57,22 @@
   color: var(--color-primary);
 }
 
-/* Desktop Navigation */
 .nav {
   display: flex;
   align-items: center;
-  gap: 2.5rem;
+  gap: 2rem;
 }
 
 .navLink {
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--color-black);
+  font-size: 0.8125rem;
+  font-weight: 560;
+  color: var(--color-ink);
   text-decoration: none;
   transition: color 0.3s ease;
   position: relative;
-  padding: 0.5rem 0;
+  padding: 0.4rem 0;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
 }
 
 .navLink::after {
@@ -80,10 +80,12 @@
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 0;
-  height: 2px;
+  width: 100%;
+  height: 1px;
   background: var(--color-primary);
-  transition: width 0.3s ease;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out-expo);
 }
 
 .navLink:hover {
@@ -91,30 +93,29 @@
 }
 
 .navLink:hover::after {
-  width: 100%;
+  transform: scaleX(1);
 }
 
-/* CTA Button */
 .ctaButton {
-  padding: 0.625rem 1.5rem;
-  background: var(--color-primary);
+  padding: 0.55rem 1.2rem;
+  background: var(--color-ink);
   color: var(--color-white);
-  font-size: 0.875rem;
+  font-size: 0.78rem;
   font-weight: 600;
   text-decoration: none;
-  border-radius: 50px;
-  transition: all 0.3s ease;
+  border-radius: 999px;
+  transition: all 0.3s var(--ease-out-soft);
   white-space: nowrap;
+  letter-spacing: 0.02em;
 }
 
 .ctaButton:hover {
-  background: var(--color-primary-soft);
-  color: var(--color-black);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px #5fa02e6f;;
+  background: var(--color-primary);
+  color: var(--color-white);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(253, 112, 36, 0.28);
 }
 
-/* Mobile Menu Toggle */
 .mobileToggle {
   display: none;
   flex-direction: column;
@@ -129,9 +130,9 @@
 
 .mobileToggleLine {
   display: block;
-  width: 25px;
-  height: 2px;
-  background: var(--color-black);
+  width: 22px;
+  height: 1.5px;
+  background: var(--color-ink);
   transition: all 0.3s ease;
 }
 
@@ -145,10 +146,9 @@
   font-size: 1.8rem;
   font-weight: 500;
   line-height: 1;
-  color: var(--color-black);
+  color: var(--color-ink);
 }
 
-/* Mobile Navigation */
 .mobileNav {
   display: none;
   position: fixed;
@@ -156,12 +156,12 @@
   left: 0;
   right: 0;
   height: 100vh;
-  background: #ffffff;
+  background: var(--color-bg);
   padding: 6rem 2rem 2rem;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 0.5rem;
   transform: translateX(100%);
-  transition: transform 0.3s ease;
+  transition: transform 0.45s var(--ease-out-expo);
   z-index: 1000;
 }
 
@@ -180,13 +180,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: var(--color-black);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 650;
+  color: var(--color-ink);
   text-decoration: none;
-  padding: 1rem 0 2rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-line);
   transition: color 0.3s ease;
+  letter-spacing: -0.02em;
 }
 
 .mobileNavLink:hover {
@@ -197,7 +199,8 @@
   background: transparent;
   border: none;
   text-align: left;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid var(--color-line);
+  cursor: pointer;
 }
 
 .mobileProjectTriggerOpen {
@@ -226,7 +229,7 @@
 .mobileSubmenuLink {
   font-size: 0.95rem;
   font-weight: 500;
-  color: #666;
+  color: var(--color-muted);
   text-decoration: none;
   line-height: 1.45;
   transition: color 0.25s ease;
@@ -237,25 +240,24 @@
 }
 
 .mobileCtaButton {
-  margin-top: 1rem;
+  margin-top: 1.5rem;
   padding: 1rem 2rem;
-  background: var(--color-primary);
+  background: var(--color-ink);
   color: var(--color-white);
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
-  border-radius: 50px;
+  border-radius: 999px;
   text-align: center;
   transition: all 0.3s ease;
 }
 
 .mobileCtaButton:hover {
-  background: var(--color-primary-soft);
-  color: var(--color-black);
-  box-shadow: 0 4px 15px rgba(47, 158, 75, 0.28);
+  background: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: 0 8px 20px rgba(253, 112, 36, 0.28);
 }
 
-/* Tablet & Mobile */
 @media (max-width: 1023px) {
   .nav,
   .ctaButton {
@@ -271,14 +273,12 @@
   }
 }
 
-/* Mobile */
 @media (max-width: 768px) {
   .headerContainer {
-    padding: 0.75rem 1.5rem;
+    padding: 0.85rem 1.25rem;
   }
 
   .logo {
-    font-size: 1.25rem;
+    font-size: 1.1rem;
   }
 }
-

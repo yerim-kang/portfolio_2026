@@ -55,7 +55,7 @@ export const Skills = () => {
           <div ref={titleRef}>
             <SectionTitle
               size="large"
-              align="center"
+              align="left"
               subtitle="퍼블리싱·디자인 작업에 사용하는 주요 도구입니다"
             >
               Skills & Tools

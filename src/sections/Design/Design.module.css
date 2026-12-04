@@ -1,12 +1,7 @@
-/**
- * Design Section Styles
- * 디자인 섹션 스타일
- */
-
 .design {
   position: relative;
   padding: var(--section-padding) 0;
-  background: #fafafa;
+  background: var(--color-bg);
   min-height: 50vh;
 }
 
@@ -14,12 +9,19 @@
   width: 100%;
 }
 
-/* 디자인 그리드 */
+.designHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
 .designGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-  margin-top: 4rem;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  margin-top: 2.75rem;
   list-style: none;
   padding: 0;
   margin-left: 0;
@@ -31,40 +33,35 @@
   list-style: none;
 }
 
-/* Design 카드 이미지 배경색 - 그라디언트 제거 */
 .designCardWrapper :global(.cardImage) {
   background: #ffffff !important;
 }
 
-/* Design 카드 placeholder 그라디언트 제거 */
 .designCardWrapper :global(.imagePlaceholder) {
   background: #ffffff !important;
   background-image: none !important;
 }
 
-/* 태블릿 반응형 */
 @media (max-width: 1023px) {
   .design {
-    padding: 4rem 0;
+    padding: 4.5rem 0;
   }
 
   .designGrid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-    margin-top: 3rem;
+    gap: 1.35rem;
+    margin-top: 2.25rem;
   }
 }
 
-/* 모바일 반응형 */
 @media (max-width: 768px) {
   .design {
-    padding: 3rem 0;
+    padding: 3.5rem 0;
   }
 
   .designGrid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
-    margin-top: 2rem;
+    margin-top: 1.75rem;
   }
 }
-

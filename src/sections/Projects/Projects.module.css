@@ -1,12 +1,7 @@
-/**
- * Projects Section Styles
- * 프로젝트 섹션 스타일
- */
-
 .projects {
   position: relative;
   padding: var(--section-padding) 0;
-  background: #fff;
+  background: var(--color-bg-elevated);
   min-height: 50vh;
 }
 
@@ -14,12 +9,30 @@
   width: 100%;
 }
 
-/* 프로젝트 그리드 */
+.projectsHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1.5rem;
+  align-items: end;
+  margin-bottom: 0.5rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.projectsIndex {
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  justify-self: end;
+}
+
 .projectsGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-  margin-top: 4rem;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  margin-top: 2.75rem;
   list-style: none;
   padding: 0;
   margin-left: 0;
@@ -31,111 +44,119 @@
   list-style: none;
 }
 
-.cursorAiBlock {
-  margin-top: 4rem;
-  padding-top: 3rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+.workBlock {
+  margin-top: 5rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--color-line);
 }
 
-.cursorAiHeading {
-  font-size: clamp(1.35rem, 3vw, 1.75rem);
-  font-weight: 700;
-  color: var(--color-black);
-  text-align: center;
+.workBlockFirst {
+  margin-top: 2.75rem;
+  padding-top: 0;
+  border-top: none;
+}
+
+.workHeading {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 750;
+  color: var(--color-ink);
+  text-align: left;
   margin: 0 0 0.5rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
-.cursorAiSub {
-  text-align: center;
-  color: #666;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin: 0 auto 2rem;
-  max-width: 520px;
+.workSub {
+  text-align: left;
+  color: var(--color-muted);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  margin: 0 0 2.25rem;
+  max-width: 42ch;
 }
 
 .projectsGridTight {
   margin-top: 0;
 }
 
-.cursorAiMoreWrap {
-  margin-top: 1.5rem;
+.workMoreWrap {
+  margin-top: 2rem;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
-.cursorAiMoreButton {
+.workMoreButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.45rem;
   min-width: 120px;
-  padding: 0.65rem 1.25rem;
+  padding: 0.75rem 1.35rem;
   border-radius: 999px;
   text-decoration: none;
   font-size: 0.9rem;
-  font-weight: 700;
-  color: #1a1a1a;
-  background: #fff;
-  border: 2px solid #ddd;
-  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  font-weight: 650;
+  color: var(--color-ink);
+  background: transparent;
+  border: 1px solid rgba(17, 17, 17, 0.22);
+  transition:
+    transform 0.25s var(--ease-out-soft),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
-.cursorAiMoreButton:hover {
+.workMoreButton:hover {
   transform: translateY(-2px);
-  border-color: #1a1a1a;
-  color: #1a1a1a;
-  background: #fff;
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-white);
 }
 
-/* 태블릿 반응형 */
 @media (max-width: 1023px) {
   .projects {
-    padding: 4rem 0;
+    padding: 4.5rem 0;
+  }
+
+  .projectsHeader {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .projectsIndex {
+    justify-self: start;
   }
 
   .projectsGrid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-    margin-top: 3rem;
+    gap: 1.35rem;
+    margin-top: 2.25rem;
   }
 
-  .cursorAiBlock {
-    margin-top: 3rem;
+  .workBlock {
+    margin-top: 3.5rem;
     padding-top: 2.5rem;
-  }
-
-  .cursorAiMoreWrap {
-    margin-top: 1.25rem;
   }
 }
 
-/* 모바일 반응형 */
 @media (max-width: 768px) {
   .projects {
-    padding: 3rem 0;
+    padding: 3.5rem 0;
   }
 
   .projectsGrid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
-    margin-top: 2rem;
+    margin-top: 1.75rem;
   }
 
-  .cursorAiBlock {
-    margin-top: 2.5rem;
+  .workBlock {
+    margin-top: 2.75rem;
     padding-top: 2rem;
   }
 
-  .cursorAiSub {
+  .workSub {
     margin-bottom: 1.5rem;
-    font-size: 0.9rem;
-  }
-
-  .cursorAiMoreButton {
-    min-width: 110px;
-    padding: 0.58rem 1.1rem;
-    font-size: 0.85rem;
+    font-size: 0.92rem;
   }
 }
-

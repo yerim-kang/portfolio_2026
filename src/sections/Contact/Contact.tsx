@@ -91,7 +91,7 @@ export const Contact = () => {
 
           {/* Copyright */}
           <div className={styles.copyright}>
-            <p>© 2026 All rights reserved</p>
+            <p>© 2027 All rights reserved</p>
           </div>
         </div>
       </Container>

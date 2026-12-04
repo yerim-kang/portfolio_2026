@@ -1,89 +1,94 @@
-/**
- * Contact Section Styles
- * 연락처 섹션 스타일
- */
-
 .contact {
   position: relative;
   padding: var(--section-padding) 0 3rem;
-  background: #1a1a1a;
+  background: var(--color-ink);
   min-height: auto;
   display: flex;
   align-items: center;
   overflow: hidden;
 }
 
+.contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 45% at 80% 10%, rgba(253, 112, 36, 0.18), transparent 60%),
+    radial-gradient(ellipse 40% 35% at 10% 90%, rgba(255, 255, 255, 0.04), transparent 55%);
+  pointer-events: none;
+}
+
 .contactContent {
   width: 100%;
-  text-align: center;
+  text-align: left;
   position: relative;
   z-index: 1;
 }
 
 .contactTitleWrapper {
-  margin-bottom: 3rem;
-  text-align: center;
+  margin-bottom: 2.5rem;
+  text-align: left;
+  max-width: 52ch;
 }
 
 .contactTitle {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: var(--text-section);
+  font-weight: 750;
+  line-height: 1.05;
   color: #fff;
-  margin: 0 0 1rem;
+  margin: 0 0 0.85rem;
+  letter-spacing: -0.035em;
 }
 
 .contactSubtitle {
-  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
   font-weight: 400;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.55);
   margin: 0;
 }
 
 .contactMain {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 2rem;
-  max-width: 800px;
-  margin: 0 auto;
+  align-items: flex-start;
+  gap: 1.75rem;
+  max-width: 900px;
 }
 
-/* 메일 주소 섹션 - 크게 표시 */
 .emailSection {
-  margin: 2rem 0;
+  margin: 1rem 0 0.5rem;
 }
 
 .emailLink {
-  font-size: clamp(2rem, 5vw, 4rem);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 5.5vw, 4.25rem);
+  font-weight: 750;
   color: #fff;
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, transform 0.3s var(--ease-out-soft);
   display: inline-block;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
   position: relative;
-  opacity: 0;
-  visibility: visible;
+  line-height: 1.1;
 }
 
 .emailLink::after {
   content: '';
   position: absolute;
-  bottom: 0.2em;
+  bottom: 0.08em;
   left: 0;
   width: 100%;
   height: 3px;
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--color-primary);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.3s ease;
+  transition: transform 0.45s var(--ease-out-expo);
 }
 
 .emailLink:hover {
-  color: #ccc;
+  color: var(--color-primary);
   transform: translateY(-2px);
 }
 
@@ -91,64 +96,69 @@
   transform: scaleX(1);
 }
 
-/* 설명 텍스트 */
 .contactText {
-  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-size: clamp(0.98rem, 1.5vw, 1.1rem);
   line-height: 1.8;
-  color: rgba(255, 255, 255, 0.7);
-  max-width: 600px;
+  color: rgba(255, 255, 255, 0.62);
+  max-width: 42ch;
   margin: 0;
-  opacity: 0;
-  visibility: visible;
 }
 
-/* 소셜 링크 */
 .socialLinks {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  margin-top: 2rem;
-  opacity: 0;
-  visibility: visible;
+  justify-content: flex-start;
+  gap: 1.1rem;
+  margin-top: 1rem;
 }
 
 .socialLink {
-  display: inline-block;
-  transition: all 0.3s ease;
-  opacity: 0.6;
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  transition: all 0.3s var(--ease-out-soft);
+  opacity: 0.85;
 }
 
 .socialLink:hover {
   opacity: 1;
-  transform: translateY(-3px) scale(1.1);
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  background: rgba(253, 112, 36, 0.12);
 }
 
 .socialLink img {
-  width: 40px;
-  height: 40px;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
   display: block;
-  /* --color-primary-soft(#e6ffc8) 톤에 맞춘 아이콘 컬러 */
-  filter: brightness(0) saturate(100%) invert(93%) sepia(24%) saturate(603%) hue-rotate(34deg)
-    brightness(104%) contrast(98%);
+  /* #fd7024 (var(--color-primary)) */
+  filter: brightness(0) saturate(100%) invert(52%) sepia(86%) saturate(2148%) hue-rotate(346deg)
+    brightness(101%) contrast(98%);
 }
 
-/* Copyright */
+.socialLink:hover img {
+  filter: brightness(0) saturate(100%) invert(52%) sepia(86%) saturate(2148%) hue-rotate(346deg)
+    brightness(108%) contrast(98%);
+}
+
 .copyright {
-  margin-top: 2rem;
+  margin-top: 4rem;
   padding-top: 1.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  text-align: center;
+  text-align: left;
 }
 
 .copyright p {
-  font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.35);
   margin: 0;
 }
 
-/* 연락처 정보 */
 .contactInfo {
   display: flex;
   flex-direction: column;
@@ -156,7 +166,7 @@
   margin-top: 2rem;
   padding: 2rem;
   background: rgba(255, 255, 255, 0.05);
-  border-radius: 16px;
+  border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   width: 100%;
   max-width: 500px;
@@ -168,7 +178,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .infoLabel {
@@ -185,80 +195,31 @@
   color: #fff;
 }
 
-/* 태블릿 반응형 */
 @media (max-width: 1023px) {
   .contact {
-    padding: 4rem 0;
-    min-height: auto;
+    padding: 4.5rem 0 3rem;
   }
 
   .contactTitleWrapper {
     margin-bottom: 2rem;
   }
-
-  .contactMain {
-    gap: 1.5rem;
-  }
-
-  .emailSection {
-    margin: 1.5rem 0;
-  }
-
-  .contactInfo {
-    padding: 1.5rem;
-    gap: 1.25rem;
-  }
 }
 
-/* 모바일 반응형 */
 @media (max-width: 768px) {
   .contact {
-    padding: 3rem 0;
-  }
-
-  .contactTitleWrapper {
-    margin-bottom: 1.5rem;
-  }
-
-  .contactMain {
-    gap: 1.25rem;
-  }
-
-  .emailSection {
-    margin: 1rem 0;
+    padding: 3.5rem 0 2.5rem;
   }
 
   .emailLink {
-    font-size: clamp(1.5rem, 6vw, 2.5rem);
+    font-size: clamp(1.45rem, 7vw, 2.35rem);
     word-break: break-all;
   }
 
   .contactText {
-    font-size: 0.9375rem;
-    padding: 0 1rem;
-  }
-
-  .socialLinks {
-    gap: 1.25rem;
-    margin-top: 1.5rem;
-  }
-
-  .socialLink img {
-    width: 36px;
-    height: 36px;
+    font-size: 0.95rem;
   }
 
   .copyright {
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-  }
-
-  .contactInfo {
-    padding: 1.25rem;
-    gap: 1rem;
-  }
-
-  .infoValue {
-    font-size: 1rem;
+    margin-top: 2.5rem;
   }
 }

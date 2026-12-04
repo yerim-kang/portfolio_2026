@@ -82,10 +82,10 @@ export const Design = () => {
     <section id="design" ref={designRef} className={styles.design}>
       <Container>
         <div className={styles.designContent}>
-          <div ref={titleRef}>
+          <div ref={titleRef} className={styles.designHeader}>
             <SectionTitle
               size="large"
-              align="center"
+              align="left"
               subtitle="디자인 작업물을 소개합니다"
             >
               Design

@@ -6,6 +6,7 @@
 
 import { Home } from './pages/Home';
 import { AboutDetail } from './pages/AboutDetail';
+import { CareerDetail } from './pages/CareerDetail';
 import { StructuredData } from './components/StructuredData';
 import { Header } from './components/Header';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -36,13 +37,14 @@ function App() {
           width: '100%',
           margin: 0,
           padding: 0,
-          backgroundColor: '#fff'
+          backgroundColor: 'var(--color-bg)'
         }}
       >
         <Header />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<AboutDetail />} />
+          <Route path="/career" element={<CareerDetail />} />
           <Route path="/project" element={<ProjectDetailShell />}>
             <Route path="zeroway" element={<ZerowayDetail />} />
             <Route path="ai-health-mate" element={<AIHealthMateDetail />} />

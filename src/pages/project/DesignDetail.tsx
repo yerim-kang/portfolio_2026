@@ -7,7 +7,7 @@ import type { ProjectDetailOutletContext } from './projectDetailOutletContext';
 import americayogaImg from '../../assets/images/americayoga.jpg';
 import americayogaBeforeImg from '../../assets/images/americayoga-before.png';
 import americayogaAfterImg from '../../assets/images/americayoga-after.jpg';
-import emoji1Img from '../../assets/images/emoji-1.png';
+import hamster2Img from '../../assets/images/hamster2.png';
 import banner1Img from '../../assets/images/banner1.png';
 import banner2Img from '../../assets/images/banner2.png';
 import banner3Img from '../../assets/images/banner3.png';
@@ -64,7 +64,7 @@ const tabs: DesignTab[] = [
     contribution: '100%',
     tags: ['Figma', 'ChatGPT'],
     imageTags: ['ImageFX'],
-    image: emoji1Img,
+    image: hamster2Img,
     notionUrl:
       'https://dog-mandolin-7f7.notion.site/AI-2fd4be4a7f1c8153b14de6524d709b60?source=copy_link',
     figmaUrl:

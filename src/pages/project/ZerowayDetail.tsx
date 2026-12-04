@@ -2,7 +2,7 @@ import { useRef, useEffect } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import mockup2Video from '../../assets/images/mockup2.mp4';
+import mockup2Video from '../../assets/images/Mockup2.mp4';
 import zerowayPlan2Img from '../../assets/images/zeroway_plan2.jpg';
 import colorsReferenceImg from '../../assets/images/Colors.jpg';
 import styles from './ZerowayDetail.module.css';

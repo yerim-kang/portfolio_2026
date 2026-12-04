@@ -21,6 +21,8 @@ interface Project {
   /** 이미지 생성 도구 — AI 행 아래 별도 행 (라벨: Image) */
   imageTags?: string[];
   image: string;
+  /** 썸네일 object-position (기본 center) */
+  imagePosition?: 'top' | 'center' | 'bottom';
   detailUrl: string;
 }
 
@@ -52,6 +54,18 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
           src={project.image}
           alt={`${project.title} 프로젝트 이미지 - ${descriptionForAlt}`}
           loading="lazy"
+          style={
+            project.imagePosition
+              ? { objectPosition: `${project.imagePosition} center` }
+              : undefined
+          }
+          className={
+            project.imagePosition === 'top'
+              ? styles.imagePosTop
+              : project.imagePosition === 'bottom'
+                ? styles.imagePosBottom
+                : undefined
+          }
           onError={(e) => {
             const target = e.target as HTMLImageElement;
             target.style.display = 'none';

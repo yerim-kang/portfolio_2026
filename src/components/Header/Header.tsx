@@ -29,7 +29,7 @@ export const Header = () => {
     };
 
     updateHeaderState();
-    window.addEventListener('scroll', updateHeaderState);
+    window.addEventListener('scroll', updateHeaderState, { passive: true });
     window.addEventListener('resize', updateHeaderState);
 
     return () => {
@@ -41,6 +41,7 @@ export const Header = () => {
   const navItems = [
     { label: 'Home', to: '#home' },
     { label: 'About', to: '/about' },
+    { label: 'Career', to: '/career' },
     { label: 'Project', to: '/project/zeroway' },
     { label: 'Contact', to: '#contact' },
   ];

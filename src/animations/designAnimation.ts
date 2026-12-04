@@ -1,6 +1,5 @@
 /**
- * Design Animation
- * 디자인 카드 순차 등장 애니메이션 (ScrollTrigger)
+ * Design Animation — clip/stagger reveal
  */
 
 import gsap from 'gsap';
@@ -14,66 +13,41 @@ export interface DesignAnimationTargets {
   cards: HTMLElement[];
 }
 
-/**
- * Design 섹션 진입 애니메이션
- */
 export const createDesignAnimation = (targets: DesignAnimationTargets) => {
   const { container, title, cards } = targets;
 
   if (!container) return;
 
-  // Timeline 생성
   const tl = gsap.timeline({
     scrollTrigger: {
       trigger: container,
-      start: 'top 92%',
-      end: 'bottom 20%',
-      toggleActions: 'play none none reverse',
+      start: 'top 85%',
+      toggleActions: 'play none none none',
+      once: true,
     },
     defaults: {
       ease: 'power3.out',
     },
   });
 
-  // 초기 상태 설정
   if (title) {
-    gsap.set(title, { autoAlpha: 0, y: 30 });
-  }
-  if (cards.length > 0) {
-    gsap.set(cards, {
-      y: 40,
-      scale: 0.95,
-      autoAlpha: 0,
-    });
-  }
-
-  // 애니메이션 시퀀스
-  if (title) {
-    tl.to(title, {
-      autoAlpha: 1,
-      y: 0,
-      duration: 0.8,
-    });
+    tl.from(title, { autoAlpha: 0, y: 28, duration: 0.75 }, 0);
   }
 
   if (cards.length > 0) {
-    tl.to(
+    tl.from(
       cards,
       {
-        autoAlpha: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.6,
-        ease: 'power3.out',
-        stagger: {
-          amount: 0.6,
-          from: 'start',
-        },
+        autoAlpha: 0,
+        y: 48,
+        clipPath: 'inset(10% 0 0 0)',
+        duration: 0.8,
+        ease: 'power4.out',
+        stagger: { amount: 0.45, from: 'start' },
       },
-      '-=0.3'
+      0.12
     );
   }
 
   return tl;
 };
-
